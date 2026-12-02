@@ -63,3 +63,7 @@ Large day-to-day changes defeat persistence by construction. Error cancellation 
 On unseen Chennai city-days, the selected forecast produced 182 pairs, MAE 10.85 and RMSE 17.75. For persistence this tests portability of an unchanged rule and offers no evidence of learned spatial transfer. Shuffling aqi_now, the highest-ranked feature on the calibration sample, increased MAE by 76.50 points (five seeded permutations). Shuffling across cities and dates disrupts both spatial and temporal structure. The magnitude is a predictive diagnostic, not a physical effect.
 
 [Exact fold metrics, environment, configuration and hashes](experiment.json)
+
+## Independent review
+
+The independent clean run matched all eight validation MAE/RMSE pairs, all fold metrics, test metrics and the original prediction CSV SHA-256. A date-block bootstrap retaining city dependence puts the forest-minus-persistence gap at +0.188 AQI, with 95% interval −0.26 to +0.61. [Independent scientific review](SCIENTIFIC_VALIDITY_REVIEW.md)

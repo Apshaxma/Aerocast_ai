@@ -28,3 +28,7 @@ The bounded search compares eight configurations. XGBoost and deep models were o
 The issue-day value is the entire global explanation for persistence. In the Mumbai July 1 replay, replacing AQI 53 with the pooled training median of 114 increases the forecast by 61. Shuffling that feature raises calibration MAE by 76.50 points. Neither result estimates the impact of an emission control measure. The selected model does not consume weather, so it cannot assign a measured weather effect. The API's local substitution deltas for learned winners need not be additive. SHAP adds little for an identity rule.
 
 The final run's process RSS snapshot was about 199 MiB, including data, imports and all candidates' experiment overhead. Single-row model-only persistence inference took about 0.004 ms on this host. These figures exclude HTTP and feature preparation. The versioned JSON records dependencies, environment, Git revision, feature names, calibration radius, training reference ranges and scores. No executable estimator file is needed for the selected rule. [Run metadata](experiment.json)
+
+## Independent review
+
+The paired validation uncertainty interval for forest MAE minus persistence MAE crosses zero. Retain persistence under the fixed MAE selection rule. In the development-only December replay, city calibration improved peak coverage while reducing marginal coverage. The pooled band remains the served interval. [Paired analysis and calibration results](SCIENTIFIC_VALIDITY_REVIEW.md)

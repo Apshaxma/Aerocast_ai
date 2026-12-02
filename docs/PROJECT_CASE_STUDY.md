@@ -13,3 +13,7 @@ The training registry, API, browser dashboard and tests use the same feature con
 - Built a reproducible Python forecasting pipeline for next-day AQI across four Indian cities using a hash-verified 29,531-row historical archive, calendar-aligned features and purged chronological validation.
 - Benchmarked eight forecasting configurations across 1,778 validation city-days and evaluated the selected persistence baseline on 727 held-out forecasts, measuring MAE of 15.12 AQI points and 62.9% interval coverage during pollution peaks.
 - Delivered a typed FastAPI service, responsive dashboard and Docker workflow with versioned model artifacts, input-distribution checks and automated tests for leakage, inference and artifact compatibility.
+
+## Independent review
+
+A paired date-block analysis showed the forest and persistence had statistically unresolved differences in validation MAE. Testing one alternative calibration on development dates alone exposed a tradeoff between city-specific peak coverage and pooled coverage. This evidence supports retaining the original simple model and reporting the limits of its interval.

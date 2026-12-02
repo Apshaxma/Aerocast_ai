@@ -9,3 +9,7 @@ Run directories and their metadata must be trusted. Checksums and library type c
 ## Checks performed
 
 Ruff and mypy passed on the application. Bandit found one low-severity B404 advisory for importing subprocess to read the Git revision. The call uses a fixed git command with no shell or user-supplied arguments. Two line-level suppressions concern that same fixed command. Bandit's medium/high gate passed. pip-audit found no known vulnerabilities in the checked installed dependencies; it skipped the local editable project. This is a point-in-time advisory check. The hosted CI workflow has not run on this local branch.
+
+## Independent review
+
+Independent checks reproduced the fixed-command B404 advisory and zero known dependency advisories (editable application excluded). Gitleaks scanned the candidate history without findings. No new suppression was added. Fixed member access avoids ZIP path extraction; the network response and decompressed member are buffered before checksum verification, so acquisition assumes a trusted endpoint and sufficient memory. Registry checks are integrity checks inside a trusted local filesystem. No public-service load or penetration testing was performed.

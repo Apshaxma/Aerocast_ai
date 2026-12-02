@@ -10,6 +10,8 @@ AeroCast AI is a local, reproducible **next-day forecasting study** for Mumbai, 
 
 [Model performance screenshot](docs/figures/performance.png) · [Mobile screenshot](docs/figures/mobile.png) · [Five-minute demonstration](docs/DEMO_GUIDE.md)
 
+The independent replay reproduced the forecast records byte for byte. The paired forest-minus-persistence MAE interval spans zero. Choosing the simpler forecast under the declared metric is a defensible outcome of benchmarking. [Independent audit](docs/INDEPENDENT_AUDIT.md) · [Scientific review](docs/SCIENTIFIC_VALIDITY_REVIEW.md)
+
 ## Run locally
 
 Use Python 3.12 and uv. Run these commands in the upgraded checkout:

@@ -22,3 +22,7 @@ CPCB supplies the national AQI methodology and is the upstream source credited b
 The UCI Beijing Multi-Site archive is a viable CC BY 4.0 alternative with 420,768 hourly observations at 12 sites during 2013–2017. It records pollutant concentrations and meteorology. A suitable alternative task would forecast PM2.5 in µg/m³. Geographic coverage and target definition favored the Indian archive for this cycle. [UCI dataset](https://archive.ics.uci.edu/dataset/501/beijingmultisiteairqualitydata)
 
 [Acquisition and hash](../data/README.md) · [Dictionary](DATA_DICTIONARY.md) · [City coverage](city_coverage.csv)
+
+## Independent review
+
+The independent download reproduced the member hash and city coverage. Ahmedabad reports AQI 2,049 on 2018-02-19; 412 of the 543 above-domain values occur there. This concentration makes range filtering geographically uneven. CC0 permits redistribution without an attribution condition to the extent of the dedicator’s rights. Attribution to Rao and CPCB is retained for provenance. Publisher metadata cannot independently clear underlying third-party rights. The review branch excludes the downloaded archive.

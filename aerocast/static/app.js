@@ -106,7 +106,10 @@ function chart(rows, key, fc = null, second = null) {
     .filter(Number.isFinite);
   if (fc) all.push(fc.value, fc.upper || 0);
   const max = Math.max(20, Math.ceil(Math.max(...all) / 20) * 20);
-  const x = (i) => L + ((R - L) * i) / Math.max(1, n - 1 + (fc ? 1 : 0)),
+  const day = (value) => Date.parse(value.slice(0, 10)) / 86400000;
+  const days = rows.map((row) => day(row.Date));
+  const last = fc ? day(fc.target) : days[n - 1];
+  const x = (i) => L + ((R - L) * (days[i] - days[0])) / Math.max(1, last - days[0]),
     y = (v) => B - ((B - T) * v) / max;
   const path = (k) => {
     let pen = false;
@@ -116,7 +119,7 @@ function chart(rows, key, fc = null, second = null) {
           pen = false;
           return "";
         }
-        const cmd = pen ? "L" : "M";
+        const cmd = pen && days[i] === days[i - 1] + 1 ? "L" : "M";
         pen = true;
         return cmd + x(i) + "," + y(r[k]);
       })

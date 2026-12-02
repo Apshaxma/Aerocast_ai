@@ -17,3 +17,7 @@
 | History | Original main commit and its ancestors are preserved. Upgrade commits are isolated on upgrade/v2. No push, merge or public deployment occurred. |
 
 The test run emits dependency deprecation warnings from pandas/NumPy date arithmetic and the Starlette HTTP test client. The lockfile pins the verified environment. Recheck these paths at the next dependency upgrade. Python coverage excludes browser JavaScript, screenshots and report scripts. Security scans are point-in-time checks. [Security review](SECURITY_REVIEW.md) · [Known limitations](KNOWN_LIMITATIONS.md)
+
+## Independent review
+
+The independent review approves a supervised historical portfolio demo. All 35 Python tests passed with 96.59% statement coverage. A separate Node regression covers the timeline repair. The reviewed image was built locally, with data and run directories mounted read-only. Remote review and public release remain subject to owner approval and legacy data rights review. [Independent score and evidence](INDEPENDENT_AUDIT.md)

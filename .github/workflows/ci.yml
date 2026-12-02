@@ -16,5 +16,6 @@ jobs:
       - run: uv run ruff check aerocast scripts tests && uv run ruff format --check aerocast scripts tests
       - run: uv run mypy aerocast
       - run: uv run bandit -q -r aerocast -ll
+      - run: node --test tests/chart.test.cjs
       - run: uv run pytest --cov=aerocast --cov-fail-under=85
       - run: uv export --frozen --no-dev --no-emit-project --format requirements.txt -o requirements.txt && git diff --exit-code -- requirements.txt
