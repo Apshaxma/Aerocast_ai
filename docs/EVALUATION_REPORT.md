@@ -15,7 +15,7 @@ Frozen design in [the experiment protocol](UPGRADE_PLAN.md). All candidates used
 | Forest      | 1778 | 15.855  | 25.742  | 0.8958 | 2.0858 | -0.012  |       17.3309 |
 | Boosting    | 1778 | 16.1481 | 25.8626 | 0.8948 | 3.0026 | -0.0307 |        1.388  |
 
-Persistence won by roughly 0.19 AQI points over the shallow forest. The forest lowered RMSE, consistent with smaller large errors at the cost of typical absolute error. The linear models also lowered RMSE while showing a positive average bias. Shrinkage at α=100 increased MAE relative to α=1. A week-old reading and a smoothed average reacted more slowly to changes. These observations describe the scores; the archive cannot establish which mechanisms caused the differences.
+Persistence had the lowest validation MAE, 0.19 AQI points ahead of Forest. The lowest RMSE belonged to OLS. The selection metric rewards absolute error, while a few large errors have greater influence on RMSE. Weekly persistence and the seven-day mean depend on older readings and can respond slowly to level changes. Compare fold-level outcomes in the run metadata before generalising the pooled ranking.
 
 ## Final test
 
@@ -43,7 +43,7 @@ January through July 1, 2020 targets, starting January 2. All test forecasts use
 
 ## Uncertainty and largest misses
 
-The order statistic ceil(0.90 × (n+1)) on 347 held-out absolute residuals gave a ±47-point band, clipped to [0,500]. Final coverage was 92.6%, with mean width 93.68. For 70 observed peaks above 200, coverage fell to 62.9%, mean signed error was −9.27 and MAE rose to 39.04. These are marginal empirical prediction intervals. Temporal and cross-city dependence prevent a distribution-free guarantee. Wide intervals and substantial undercoverage at peaks limit use.
+The order statistic ceil(0.90 × (n+1)) on 347 held-out absolute residuals gave a ±47-point band, clipped to [0,500]. Final coverage was 92.6%, with mean width 93.68. For 70 observed peaks above 200, coverage was 62.9%, mean signed error was -9.27 and MAE was 39.04. These are marginal empirical prediction intervals. Temporal and cross-city dependence prevent a distribution-free guarantee. Wide intervals and substantial undercoverage at peaks limit use.
 
 | City   | target_date               |   y |   predicted |   residual |
 |:-------|:--------------------------|----:|------------:|-----------:|
@@ -60,6 +60,6 @@ Large day-to-day changes defeat persistence by construction. Error cancellation 
 
 ## Transfer and interpretation
 
-On unseen Chennai city-days, the selected forecast produced 182 pairs, MAE 10.85 and RMSE 17.75. For persistence this tests portability of an unchanged rule and offers no evidence of learned spatial transfer. Shuffling the issue-day AQI on the calibration sample increased MAE by 76.50 points (five seeded permutations). Shuffling across cities and dates disrupts both spatial and temporal structure. The magnitude is a predictive diagnostic, not a physical effect.
+On unseen Chennai city-days, the selected forecast produced 182 pairs, MAE 10.85 and RMSE 17.75. For persistence this tests portability of an unchanged rule and offers no evidence of learned spatial transfer. Shuffling aqi_now, the highest-ranked feature on the calibration sample, increased MAE by 76.50 points (five seeded permutations). Shuffling across cities and dates disrupts both spatial and temporal structure. The magnitude is a predictive diagnostic, not a physical effect.
 
 [Exact fold metrics, environment, configuration and hashes](experiment.json)

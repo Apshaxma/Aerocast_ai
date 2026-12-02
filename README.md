@@ -87,7 +87,7 @@ Each run gets its own ID under runs/. Its metadata records source hash, Git revi
 |---|---|
 | GET /health, /locations, /metadata | Readiness, supported cities and active model version |
 | GET /history/{city}?days=90 | Historical records in chronological order |
-| POST /forecast | JSON fields city, issued, horizon, model, version; defaults select the latest eligible-date policy described below |
+| POST /forecast | JSON fields city, issued, horizon, model, version; defaults use the last observed AQI date and the selected model |
 | GET /comparison, /evaluation | Validation candidates and held-out test metrics with real predictions |
 | GET /quality/{city} | Coverage, missing values and recent distribution checks |
 

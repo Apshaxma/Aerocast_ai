@@ -181,7 +181,10 @@ def evaluation():
     groups = pd.DataFrame(meta["evaluation"]).T
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     validation.mae.sort_values().plot.barh(ax=axes[0, 0], color=TEAL)
-    axes[0, 0].set(title="Validation · same 1,778 city-days", xlabel="MAE (AQI points)")
+    axes[0, 0].set(
+        title=f"Validation · same {int(validation.n.iloc[0]):,} city-days",
+        xlabel="MAE (AQI points)",
+    )
     m = predictions[predictions.City == "Mumbai"].copy()
     m.index = pd.to_datetime(m.target_date)
     m[["y", "predicted"]].rename(
@@ -231,6 +234,11 @@ def evaluation():
     worst = predictions.assign(abs_error=predictions.residual.abs()).nlargest(
         8, "abs_error"
     )[["City", "target_date", "y", "predicted", "residual"]]
+    ranked = validation.sort_values("mae")
+    first, second = ranked.index[:2]
+    margin = ranked.mae.iloc[1] - ranked.mae.iloc[0]
+    overall, peak = meta["evaluation"]["overall"], meta["evaluation"]["peak"]
+    feature, delta = next(iter(meta["importance"].items()))
     (DOC / "EVALUATION_REPORT.md").write_text(f"""# Next-day forecast evaluation
 
 Frozen design in [the experiment protocol](UPGRADE_PLAN.md). All candidates used the same dates, locations, availability mask and daily horizon. Pooled absolute error was chosen before fitting. Fit time sums the three expanding folds; timing varies by host.
@@ -239,7 +247,7 @@ Frozen design in [the experiment protocol](UPGRADE_PLAN.md). All candidates used
 
 {validation.round(4).to_markdown()}
 
-Persistence won by roughly 0.19 AQI points over the shallow forest. The forest lowered RMSE, consistent with smaller large errors at the cost of typical absolute error. The linear models also lowered RMSE while showing a positive average bias. Shrinkage at α=100 increased MAE relative to α=1. A week-old reading and a smoothed average reacted more slowly to changes. These observations describe the scores; the archive cannot establish which mechanisms caused the differences.
+{first} had the lowest validation MAE, {margin:.2f} AQI points ahead of {second}. The lowest RMSE belonged to {validation.rmse.idxmin()}. The selection metric rewards absolute error, while a few large errors have greater influence on RMSE. Weekly persistence and the seven-day mean depend on older readings and can respond slowly to level changes. Compare fold-level outcomes in the run metadata before generalising the pooled ranking.
 
 ## Final test
 
@@ -253,7 +261,7 @@ January through July 1, 2020 targets, starting January 2. All test forecasts use
 
 ## Uncertainty and largest misses
 
-The order statistic ceil(0.90 × (n+1)) on {meta["calibration_n"]} held-out absolute residuals gave a ±{meta["interval_radius"]:.0f}-point band, clipped to [0,500]. Final coverage was 92.6%, with mean width 93.68. For 70 observed peaks above 200, coverage fell to 62.9%, mean signed error was −9.27 and MAE rose to 39.04. These are marginal empirical prediction intervals. Temporal and cross-city dependence prevent a distribution-free guarantee. Wide intervals and substantial undercoverage at peaks limit use.
+The order statistic ceil(0.90 × (n+1)) on {meta["calibration_n"]} held-out absolute residuals gave a ±{meta["interval_radius"]:.0f}-point band, clipped to [0,500]. Final coverage was {overall["coverage"]:.1%}, with mean width {overall["width"]:.2f}. For {peak["n"]} observed peaks above 200, coverage was {peak["coverage"]:.1%}, mean signed error was {peak["bias"]:.2f} and MAE was {peak["mae"]:.2f}. These are marginal empirical prediction intervals. Temporal and cross-city dependence prevent a distribution-free guarantee. Wide intervals and substantial undercoverage at peaks limit use.
 
 {worst.to_markdown(index=False)}
 
@@ -261,7 +269,7 @@ Large day-to-day changes defeat persistence by construction. Error cancellation 
 
 ## Transfer and interpretation
 
-On unseen Chennai city-days, the selected forecast produced {meta["transfer_chennai"]["n"]} pairs, MAE {meta["transfer_chennai"]["mae"]:.2f} and RMSE {meta["transfer_chennai"]["rmse"]:.2f}. For persistence this tests portability of an unchanged rule and offers no evidence of learned spatial transfer. Shuffling the issue-day AQI on the calibration sample increased MAE by {meta["importance"]["aqi_now"]:.2f} points (five seeded permutations). Shuffling across cities and dates disrupts both spatial and temporal structure. The magnitude is a predictive diagnostic, not a physical effect.
+On unseen Chennai city-days, the selected forecast produced {meta["transfer_chennai"]["n"]} pairs, MAE {meta["transfer_chennai"]["mae"]:.2f} and RMSE {meta["transfer_chennai"]["rmse"]:.2f}. For persistence this tests portability of an unchanged rule and offers no evidence of learned spatial transfer. Shuffling {feature}, the highest-ranked feature on the calibration sample, increased MAE by {delta:.2f} points (five seeded permutations). Shuffling across cities and dates disrupts both spatial and temporal structure. The magnitude is a predictive diagnostic, not a physical effect.
 
 [Exact fold metrics, environment, configuration and hashes](experiment.json)
 """)
