@@ -13,4 +13,4 @@ From the repository root, run `uv run aerocast download`. The command downloads 
 
 [Publisher and attribution](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) · [Publisher metadata](https://www.kaggle.com/api/v1/datasets/view/rohanrao/air-quality-data-in-india) · [CC0 terms](https://creativecommons.org/publicdomain/zero/1.0/)
 
-The historical ZIP and raw CSV are excluded from Git. Under legacy/, data.csv belongs to the original estimation example and has unknown provenance. No run reads it for historical forecasting.
+The historical ZIP and raw CSV are excluded from Git. The repository owner confirms that they generated legacy/data.csv and trained legacy/aqi_model.pkl for their academic AQI prediction project and hold the rights to publish both. This owner-provided confirmation establishes their provenance for this release. The generation procedure, measurement units and training recipe remain undocumented. No run reads it for historical forecasting.

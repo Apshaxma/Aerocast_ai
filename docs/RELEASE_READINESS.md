@@ -20,4 +20,4 @@ The test run emits dependency deprecation warnings from pandas/NumPy date arithm
 
 ## Independent review
 
-The independent review approves a supervised historical portfolio demo. All 35 Python tests passed with 96.59% statement coverage. A separate Node regression covers the timeline repair. The reviewed image was built locally, with data and run directories mounted read-only. Remote review and public release remain subject to owner approval and legacy data rights review. [Independent score and evidence](INDEPENDENT_AUDIT.md)
+The independent review approves a supervised historical portfolio demo. All 35 Python tests passed with 96.59% statement coverage. A separate Node regression covers the timeline repair. The reviewed image was built locally, with data and run directories mounted read-only. The owner subsequently confirmed publication rights for the two legacy artifacts and authorized a draft PR. Merge requires separate final approval. [Owner-provided provenance](../data/README.md) [Independent score and evidence](INDEPENDENT_AUDIT.md)

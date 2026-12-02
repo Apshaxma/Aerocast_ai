@@ -1,6 +1,6 @@
 ![AeroCast AI — historical air quality forecasting](docs/banner.svg)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-193b45) ![FastAPI](https://img.shields.io/badge/API-FastAPI-187366) ![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-187366) [![GitHub Actions CI](https://github.com/Apshaxma/AQI_PREDICTION_app/actions/workflows/ci.yml/badge.svg?branch=upgrade%2Fv2)](https://github.com/Apshaxma/AQI_PREDICTION_app/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-193b45) ![FastAPI](https://img.shields.io/badge/API-FastAPI-187366) ![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-187366) [![GitHub Actions CI](https://github.com/Apshaxma/AQI_PREDICTION_app/actions/workflows/ci.yml/badge.svg?branch=codex%2Findependent-audit)](https://github.com/Apshaxma/AQI_PREDICTION_app/actions/workflows/ci.yml)
 
 **Can a learned model beat tomorrow-equals-today for Indian city air quality?** On 1,778 historical validation forecasts, the random forest came closest. Persistence won on the prespecified MAE criterion by 0.19 AQI points. The dashboard serves that result and shows where it breaks down.
 
@@ -121,4 +121,4 @@ docker run --rm --user "$(id -u):$(id -g)" -p 127.0.0.1:8000:8000 \
 | Portfolio | [Project case study](docs/PROJECT_CASE_STUDY.md), [learning guide](docs/LEARNING_GUIDE.md), [interview questions](docs/INTERVIEW_PREPARATION.md), [demo](docs/DEMO_GUIDE.md) |
 | Use and attribution | [Known limitations](docs/KNOWN_LIMITATIONS.md), [AI assistance disclosure](docs/AI_ASSISTANCE.md), [contributing](CONTRIBUTING.md) |
 
-This is a historical research demonstration. Peak uncertainty, uneven monitoring, one daily horizon and a partial-year final test limit its use. The CI badge links to the configured GitHub workflow; hosted results require an approved push. All implementation and verification reported here occurred locally.
+This is a historical research demonstration. Peak uncertainty, uneven monitoring, one daily horizon and a partial-year final test limit its use. The CI badge reports the GitHub Actions status for the independently reviewed branch.

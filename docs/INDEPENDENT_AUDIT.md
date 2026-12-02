@@ -27,4 +27,4 @@ Reproduce the new diagnostic with `uv run python scripts/independent_review.py` 
 
 ## Publication decision
 
-Recommend the repaired branch for local portfolio use. The raw historical member is Git-ignored. The inherited legacy CSV and binary have unresolved original rights and provenance. No software license was added. The public-facing draft should qualify those materials before any broader redistribution. No remote push, PR, merge or deployment is part of this local review.
+Recommend the repaired branch for local portfolio use. The raw historical member is Git-ignored. At audit time the inherited legacy CSV and binary lacked a recorded provenance statement. The owner subsequently confirmed authorship and publication rights for both. [Owner-provided provenance](../data/README.md) No software license was added. These scores describe the local review of the submitted and repaired candidates.
