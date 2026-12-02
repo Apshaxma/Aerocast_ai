@@ -1,0 +1,13 @@
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements.txt .
+RUN pip install --no-cache-dir --require-hashes -r requirements.txt
+COPY pyproject.toml ./
+COPY aerocast ./aerocast
+RUN pip install --no-deps . && useradd --create-home --uid 10001 aerocast
+ARG GIT_REVISION=unavailable
+ENV AEROCAST_REVISION=$GIT_REVISION
+USER aerocast
+EXPOSE 8000
+CMD ["aerocast", "dashboard", "--host", "0.0.0.0"]

@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.13.0
+      - run: uv sync --locked
+      - run: uv run ruff check aerocast scripts tests && uv run ruff format --check aerocast scripts tests
+      - run: uv run mypy aerocast
+      - run: uv run bandit -q -r aerocast -ll
+      - run: uv run pytest --cov=aerocast --cov-fail-under=85
+      - run: uv export --frozen --no-dev --no-emit-project --format requirements.txt -o requirements.txt && git diff --exit-code -- requirements.txt

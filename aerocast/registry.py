@@ -13,14 +13,11 @@ from .data import SHA, digest
 from .features import FEATURES
 from .models import BASE, NAMES
 
-# Explicit sklearn internal types required by the bounded histogram candidate.
+# Exact extra scientific types emitted by the pinned, locally fitted candidates.
 ALLOWED = {
+    "numpy.dtype",
+    "sklearn.tree._tree.Tree",
     "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
-    "sklearn.ensemble._hist_gradient_boosting.binning._BinMapper",
-    "sklearn._loss.loss.HalfSquaredError",
-    "sklearn._loss.link.IdentityLink",
-    "sklearn._loss.link.Interval",
-    "_loss.CyHalfSquaredError",
 }
 VERSIONS = ("scikit-learn", "numpy", "scipy", "skops", "pandas")
 

@@ -101,7 +101,8 @@ def train(observations: pd.DataFrame, root: Path, impute: str = "median") -> dic
     data = all_rows[all_rows.City.isin(CITIES)]
     scores, fold_scores = {}, []
     for name in NAMES:
-        predictions, labels, refs, times = [], [], [], []
+        predictions: list[float] = []
+        labels, refs, times = [], [], []
         for start, end in splits.FOLDS:
             train_rows = splits.before(data, start)
             valid = splits.block(data, start, end)

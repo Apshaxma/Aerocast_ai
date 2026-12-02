@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+
 from .data import CITIES
 
 GASES = ["PM2.5", "PM10", "NO2", "CO", "SO2", "O3"]
