@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AeroCast AI · Forecast desk</title>
+    <link rel="icon" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/assets/logo.svg" alt="" /><strong
+          >AeroCast <em>AI</em></strong
+        >
+      </div>
+      <span class="archive">Indian air quality archive</span
+      ><a href="/docs">API reference ↗</a>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
+          <h1>Forecast desk</h1>
+          <p class="sub">Historical observations through 1 July 2020 · Four Indian cities.</p>
+        </div>
+        <label
+          >Monitoring city<select id="city">
+            <option>Mumbai</option>
+          </select></label
+        >
+      </div>
+      <nav aria-label="Dashboard views">
+        <button data-tab="overview" aria-current="page">Overview</button
+        ><button data-tab="analytics">Analytics</button
+        ><button data-tab="performance">Model performance</button
+        ><button data-tab="quality">Data quality</button>
+      </nav>
+      <div id="status" role="status">Loading the historical record…</div>
+      <div id="view"></div>
+    </main>
+    <footer>
+      <span>AeroCast AI</span><span>Rohan Rao / CPCB · Kaggle version 12</span>
+    </footer>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

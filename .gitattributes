@@ -1,0 +1,2 @@
+# Preserve the original byte streams and CRLF line endings in the legacy archive.
+legacy/** -text whitespace=cr-at-eol
